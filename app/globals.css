@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Core Palette: Warm Ivory, Walnut Brown, Champagne Gold */
+  --color-ivory-50: #fdfbf8;
+  --color-ivory-100: #faf6f0;
+  --color-ivory-200: #f3ece1;
+  --color-ivory-300: #e8dccb;
+  --color-ivory-400: #d8c6ae;
+
+  --color-walnut-950: #20130c;
+  --color-walnut-900: #2d1b12;
+  --color-walnut-800: #3d2519;
+  --color-walnut-700: #513324;
+  --color-walnut-600: #6d4734;
+  --color-walnut-500: #8a634d;
+  --color-walnut-400: #aa8871;
+  --color-walnut-300: #c8b09c;
+
+  --color-gold-300: #e5cea0;
+  --color-gold-400: #d6b67d;
+  --color-gold-500: #c19a5b;
+  --color-gold-600: #a67f43;
+  --color-gold-700: #826230;
+
+  --color-sage-700: #3f5a47;
+  --color-sage-100: #ebf1ec;
+  --color-amber-700: #8a5a19;
+  --color-amber-100: #fbf2e1;
+  --color-rose-700: #8a3430;
+  --color-rose-100: #faeae9;
+
+  /* Semantic Aliases */
+  --color-background: var(--color-ivory-100);
+  --color-surface: var(--color-ivory-50);
+  --color-surface-muted: var(--color-ivory-200);
+  --color-ink: var(--color-walnut-900);
+  --color-ink-muted: var(--color-walnut-500);
+  --color-border: rgba(61, 37, 25, 0.12);
+  --color-border-strong: rgba(61, 37, 25, 0.22);
+
+  /* Typography */
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Soft Architectural Shadows */
+  --shadow-soft: 0 10px 35px -12px rgba(45, 27, 18, 0.12);
+  --shadow-elevated: 0 24px 64px -20px rgba(32, 19, 12, 0.22);
+  --shadow-gold: 0 10px 28px -10px rgba(193, 154, 91, 0.38);
+}
+
+:root {
+  color-scheme: light;
+  background-color: #faf6f0;
+  color: #2d1b12;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+  background-color: #faf6f0;
+  color: #2d1b12;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #e5cea0;
+  color: #20130c;
+}
+
+/* Subtle luxury hairline & decorative underline */
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(193, 154, 91, 0) 0%,
+    rgba(193, 154, 91, 0.65) 50%,
+    rgba(193, 154, 91, 0) 100%
+  );
+}
+
+.gold-rule-left {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(193, 154, 91, 0.85) 0%,
+    rgba(193, 154, 91, 0.15) 100%
+  );
+}
+
+/* Editorial limewash subtle grain overlay */
+.atelier-grain {
+  background-image: radial-gradient(rgba(61, 37, 25, 0.035) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* Focus rings */
+:focus-visible {
+  outline: 2px solid #c19a5b;
+  outline-offset: 2px;
+}
+
+/* Clean custom scrollbars */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #f3ece1;
+}
+::-webkit-scrollbar-thumb {
+  background: #c8b09c;
+  border-radius: 999px;
+  border: 2px solid #f3ece1;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a67f43;
+}
+
+/* Admin luxury form fields */
+.afm-input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(61, 37, 25, 0.16);
+  background-color: #fdfbf8;
+  padding: 0.7rem 0.95rem;
+  font-size: 0.92rem;
+  color: #2d1b12;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+.afm-input::placeholder {
+  color: #aa8871;
+}
+.afm-input:hover {
+  border-color: rgba(61, 37, 25, 0.28);
+}
+.afm-input:focus {
+  outline: none;
+  border-color: #c19a5b;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(193, 154, 91, 0.16);
+}
+
+.afm-label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6d4734;
+}
+
+/* Hide horizontal scrollbar where used */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
