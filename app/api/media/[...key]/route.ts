@@ -1,4 +1,4 @@
-import { requireMediaBucket } from "@/lib/env";
+import { getOptionalMediaBucket } from "@/lib/env";
 import { logEvent } from "@/lib/log";
 
 export const dynamic = "force-dynamic";
@@ -19,7 +19,10 @@ export async function GET(
     }
 
     const objectKey = decodedParts.join("/");
-    const bucket = requireMediaBucket();
+    const bucket = getOptionalMediaBucket();
+    if (!bucket) {
+      return new Response("R2 media storage is not enabled yet", { status: 503 });
+    }
     const object = await bucket.get(objectKey);
 
     if (object === null) {

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { requireAdminApi } from "@/lib/auth";
-import { requireDb, requireMediaBucket } from "@/lib/env";
+import { getOptionalMediaBucket, requireDb } from "@/lib/env";
 import { logEvent } from "@/lib/log";
 import type { MediaAsset } from "@/lib/types";
 import { mediaUpdateSchema } from "@/lib/validation";
@@ -77,7 +77,13 @@ export async function DELETE(
       return NextResponse.json({ error: "Media asset not found" }, { status: 404 });
     }
 
-    const bucket = requireMediaBucket();
+    const bucket = getOptionalMediaBucket();
+    if (!bucket) {
+      return NextResponse.json(
+        { error: "Cloudflare R2 storage is not enabled yet." },
+        { status: 503 },
+      );
+    }
     await bucket.delete(asset.r2_key);
     await db.prepare(`DELETE FROM media_assets WHERE id = ?`).bind(numId).run();
 

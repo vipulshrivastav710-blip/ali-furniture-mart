@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { requireAdminApi } from "@/lib/auth";
 import { getMediaAssets } from "@/lib/catalog";
-import { requireDb, requireMediaBucket } from "@/lib/env";
+import { getOptionalMediaBucket, requireDb } from "@/lib/env";
 import { logEvent } from "@/lib/log";
 import {
   MAX_UPLOAD_BYTES,
@@ -73,7 +73,16 @@ export async function POST(request: Request): Promise<Response> {
 
     const finalExt = validateImageMime(detectedMime) ?? declaredExt;
     const objectKey = buildR2ObjectKey(finalExt, fileEntry.name);
-    const bucket = requireMediaBucket();
+    const bucket = getOptionalMediaBucket();
+    if (!bucket) {
+      return NextResponse.json(
+        {
+          error:
+            "Cloudflare R2 storage is not enabled yet. Choose an image from the Atelier Library tab or enable R2 in your Cloudflare Dashboard.",
+        },
+        { status: 503 },
+      );
+    }
 
     await bucket.put(objectKey, bytes, {
       httpMetadata: {

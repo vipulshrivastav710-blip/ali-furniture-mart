@@ -22,9 +22,11 @@ export default defineConfig({
         id: "c8cf9137-b463-4862-ae4f-94a93014e50a",
         name: "ali-furniture-mart-db",
       }),
-      MEDIA: bindings.r2({
-        name: "ali-furniture-mart-media",
-      }),
+      // Enable R2 in Cloudflare Dashboard, create bucket `ali-furniture-mart-media`,
+      // then uncomment the binding below and redeploy:
+      // MEDIA: bindings.r2({
+      //   name: "ali-furniture-mart-media",
+      // }),
     },
     observability: {
       enabled: true,

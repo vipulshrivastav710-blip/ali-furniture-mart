@@ -1,7 +1,11 @@
 import { env } from "cloudflare:workers";
 
-export function getBindings(): Cloudflare.Env {
-  return env;
+type RuntimeEnv = Cloudflare.Env & {
+  MEDIA?: R2Bucket;
+};
+
+export function getBindings(): RuntimeEnv {
+  return env as RuntimeEnv;
 }
 
 export function requireDb(): D1Database {
