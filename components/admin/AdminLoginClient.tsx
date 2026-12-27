@@ -112,13 +112,13 @@ export function AdminLoginClient({ brandCredit }: AdminLoginClientProps) {
             Enter your authorized credentials to access the ALI FURNITURE MART dashboard.
           </p>
 
-          <form onSubmit={handleSubmit} className="mt-8 space-y-4">
+          <form onSubmit={handleSubmit} className="mt-8 space-y-5">
             <div>
               <label className="afm-label" htmlFor="admin-email">
                 Email Address
               </label>
-              <div className="relative">
-                <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A634D]" />
+              <div className="group relative">
+                <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A634D] transition-colors group-focus-within:text-[#A67F43]" />
                 <input
                   id="admin-email"
                   type="email"
@@ -127,7 +127,7 @@ export function AdminLoginClient({ brandCredit }: AdminLoginClientProps) {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="owner@alifurnituremart.com"
-                  className="afm-input pl-10"
+                  className="afm-input pl-11 pr-4"
                 />
               </div>
             </div>
@@ -136,8 +136,8 @@ export function AdminLoginClient({ brandCredit }: AdminLoginClientProps) {
               <label className="afm-label" htmlFor="admin-password">
                 Password
               </label>
-              <div className="relative">
-                <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A634D]" />
+              <div className="group relative">
+                <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A634D] transition-colors group-focus-within:text-[#A67F43]" />
                 <input
                   id="admin-password"
                   type={showPassword ? "text" : "password"}
@@ -146,13 +146,13 @@ export function AdminLoginClient({ brandCredit }: AdminLoginClientProps) {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••••••"
-                  className="afm-input pl-10 pr-10"
+                  className="afm-input pl-11 pr-11"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#8A634D] hover:text-[#2D1B12]"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-[#8A634D] transition-colors hover:bg-[#F3ECE1] hover:text-[#2D1B12]"
                 >
                   {showPassword ? (
                     <EyeOff className="h-4 w-4" />
